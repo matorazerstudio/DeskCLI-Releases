@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="icon.png" width="88" alt="Icono de ShellDesk" />
+  <img src="icon.png" width="88" alt="Icono de DeskCLI" />
 </p>
 
-<h1 align="center">ShellDesk</h1>
+<h1 align="center">DeskCLI</h1>
 
 <p align="center">
   Tu terminal y tus archivos en un mismo escritorio.<br />
@@ -10,16 +10,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/matorazerstudio/ShellDesk-Releases/releases/latest">Descargar la última versión</a>
+  <a href="https://github.com/matorazerstudio/DeskCLI-Releases/releases/latest">Descargar la última versión</a>
   ·
-  <a href="https://github.com/matorazerstudio/ShellDesk-Releases/issues">Reportar un problema</a>
+  <a href="https://github.com/matorazerstudio/DeskCLI-Releases/issues">Reportar un problema</a>
 </p>
 
 ---
 
-## Qué es ShellDesk
+## Qué es DeskCLI
 
-ShellDesk es una aplicación de escritorio que reúne en una sola ventana una
+DeskCLI es una aplicación de escritorio que reúne en una sola ventana una
 terminal con pestañas y paneles divididos, un explorador de archivos sincronizado
 con la carpeta actual y las herramientas que ya usás a diario.
 
@@ -30,19 +30,20 @@ espacio y conserva su carpeta, su shell y su estado.
 El código de la aplicación es privado; este repositorio público solo contiene los
 instaladores firmados, sus firmas y el manifiesto de actualizaciones.
 
-## Novedades de la 1.0.0
+## Novedades de la 1.1.0
 
-- **Nueva identidad:** la app pasa de ConsolePlus a **ShellDesk**, con marca,
-  textos e instalador nuevos.
-- **Paneles divididos:** hasta 8 paneles por pestaña, cada uno con su propia
-  terminal, foco y carpeta. División a la derecha o abajo y divisor arrastrable.
-- **Workspaces:** guardá y recuperá el conjunto completo de pestañas, paneles y
-  proporciones (hasta 20 espacios de trabajo).
-- **Migración automática:** si venías de ConsolePlus, se conservan preferencias,
-  sesión y workspaces.
-- **Instalación nueva:** al cambiar el identificador, ShellDesk se instala como
+- **Identidad definitiva:** la app se llama **DeskCLI**, viene de ShellDesk y
+  antes de ConsolePlus. La marca, los textos y el instalador ya usan el nombre
+  nuevo.
+- **Solo instaladores:** se dejó de distribuir el AppImage portable. En Linux la
+  descarga es el instalador `.deb`.
+- **Mismo motor:** paneles divididos, workspaces, explorador con Git, perfiles y
+  CLIs de IA siguen incluidos.
+- **Migración automática:** se conservan preferencias, sesión y workspaces de
+  ShellDesk o ConsolePlus.
+- **Instalación nueva:** al cambiar el identificador, DeskCLI se instala como
   aplicación independiente. Abrila una vez para migrar tus datos y después podés
-  desinstalar ConsolePlus.
+  desinstalar la versión anterior.
 
 ## Qué incluye
 
@@ -69,23 +70,22 @@ instaladores firmados, sus firmas y el manifiesto de actualizaciones.
 ## Descargar
 
 La última versión está en
-[**Releases → Latest**](https://github.com/matorazerstudio/ShellDesk-Releases/releases/latest).
+[**Releases → Latest**](https://github.com/matorazerstudio/DeskCLI-Releases/releases/latest).
 
 | Plataforma | Archivo | Notas |
 |------------|---------|-------|
-| Windows 10/11 (64 bits) | `ShellDesk_<versión>_x64-setup.exe` | Instalador NSIS; permite instalar solo para el usuario o para todos |
-| Linux x86_64 | `ShellDesk_<versión>_amd64.AppImage` | Ejecutable portable, no requiere instalar |
-| Linux Debian/Ubuntu | `ShellDesk_<versión>_amd64.deb` | Paquete para integrar al sistema |
+| Windows 10/11 (64 bits) | `DeskCLI_<versión>_x64-setup.exe` | Instalador NSIS; permite instalar solo para el usuario o para todos |
+| Linux Debian/Ubuntu | `DeskCLI_<versión>_amd64.deb` | Instalador que integra la app al sistema |
 
-Cada archivo tiene su `.sig` al lado. El actualizador usa esa firma; no borres los
-`.sig` si descargás manualmente.
+El instalador de Windows incluye su archivo `.sig`; el actualizador lo usa para
+verificar la firma. El `.deb` se instala con `sudo apt install ./DeskCLI_<versión>_amd64.deb`.
 
 ### Requisitos
 
 - **Windows:** Windows 10 u 11 de 64 bits. WebView2 viene con Windows 11 y con Edge
   actualizado.
-- **Linux:** distribución de 64 bits con WebKitGTK (el AppImage incluye lo
-  necesario en la mayoría de los casos).
+- **Linux:** Debian o Ubuntu x86_64. El `.deb` instala las dependencias
+  necesarias (WebKitGTK y librerías del sistema).
 - No hace falta crear una cuenta ni tener Node.js o Rust instalados.
 
 ### Sobre SmartScreen
@@ -98,31 +98,34 @@ salvo que uses la opción de elevar una terminal.
 
 ## Actualizaciones
 
-ShellDesk consulta este repositorio para ver si hay una versión nueva. La descarga
-se verifica con la clave pública incluida en la app y se instala sin reinstalar.
-Desde Configuración → **Actualizaciones** podés buscar e instalar; la opción de
-hacerlo automáticamente al iniciar está desactivada por defecto.
+En Windows, DeskCLI consulta este repositorio para ver si hay una versión nueva.
+La descarga se verifica con la clave pública incluida en la app y se instala sin
+reinstalar. Desde Configuración → **Actualizaciones** podés buscar e instalar; la
+opción de hacerlo automáticamente al iniciar está desactivada por defecto.
+
+En Linux, el actualizador integrado no reemplaza paquetes `.deb`: para pasar a una
+versión nueva, descargá e instalá el `.deb` correspondiente.
 
 ## Privacidad
 
 - No hay telemetría ni envío del contenido de las terminales.
 - Preferencias, sesión y workspaces se guardan en tu equipo
-  (`%APPDATA%\com.shelldesk.app\state.json` en Windows).
+  (`%APPDATA%\com.deskcli.app\state.json` en Windows).
 - El único pedido de red es la consulta de actualizaciones.
 - No se requiere cuenta para descargar ni para usar la app.
 
 ## Comentarios y errores
 
 - **Errores y pedidos:** abrí un
-  [issue en este repositorio](https://github.com/matorazerstudio/ShellDesk-Releases/issues)
-  con los pasos para reproducirlo, tu sistema y la versión de ShellDesk.
+  [issue en este repositorio](https://github.com/matorazerstudio/DeskCLI-Releases/issues)
+  con los pasos para reproducirlo, tu sistema y la versión de DeskCLI.
 - **Sitio oficial:** próximamente, con formulario de ideas, comentarios y errores.
 
 ## Licencia
 
-ShellDesk es software propietario. La descarga y el uso personal o profesional son
+DeskCLI es software propietario. La descarga y el uso personal o profesional son
 gratuitos. El EULA completo se incluye en el instalador (`LICENSE.txt`) y los
 componentes de terceros conservan sus licencias (MIT/Apache 2.0), detalladas en
 `THIRD-PARTY-NOTICES.md`.
 
-© 2026 ShellDesk. Todos los derechos reservados.
+© 2026 DeskCLI. Todos los derechos reservados.
