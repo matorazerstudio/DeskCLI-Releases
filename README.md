@@ -40,6 +40,9 @@ instaladores firmados, sus firmas y el manifiesto de actualizaciones.
   proporciones (hasta 20 espacios de trabajo).
 - **Migración automática:** si venías de ConsolePlus, se conservan preferencias,
   sesión y workspaces.
+- **Instalación nueva:** al cambiar el identificador, ShellDesk se instala como
+  aplicación independiente. Abrila una vez para migrar tus datos y después podés
+  desinstalar ConsolePlus.
 
 ## Qué incluye
 
